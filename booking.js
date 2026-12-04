@@ -40,12 +40,79 @@
   const selectedLabel = document.querySelector('#booking-selected-date');
   const time = document.querySelector('#booking-time');
   const service = document.querySelector('#booking-service');
+  const density = document.querySelector('#booking-density');
+  const densityField = document.querySelector('#booking-density-field');
+  const priceValue = document.querySelector('#booking-price-value');
+  const priceSummary = document.querySelector('#booking-price-summary');
+  const catalog = config.serviceCatalog || {};
+  const services = Array.isArray(catalog.services) ? catalog.services : [];
+  const densities = new Map((Array.isArray(catalog.densities) ? catalog.densities : []).map(item => [item.id, item]));
+  const numberFormat = new Intl.NumberFormat('sq-AL');
   const name = document.querySelector('#booking-name');
   const phone = document.querySelector('#booking-phone');
   const submit = document.querySelector('#booking-submit');
-  const status = document.querySelector('#booking-status');
   const error = document.querySelector('#booking-error');
   let selectedDate = '';
+
+  function priceLabel(price) {
+    return Number.isFinite(price) && price >= 0 ? `${numberFormat.format(price)} L` : 'Çmimi nuk është përcaktuar ende';
+  }
+
+  function serviceSelection() {
+    const chosen = services.find(item => item.id === service.value);
+    if (!chosen) return null;
+    if (Array.isArray(chosen.densities)) {
+      const chosenDensity = densities.get(density.value);
+      if (!chosenDensity || !chosen.densities.includes(chosenDensity.id)) return null;
+      return { label: `${chosenDensity.label} ${chosen.label}`, price: chosenDensity.price };
+    }
+    return { label: chosen.label, price: chosen.price };
+  }
+
+  function renderPrice() {
+    const selection = serviceSelection();
+    priceValue.textContent = selection
+      ? priceLabel(selection.price)
+      : service.value ? 'Zgjidh dendësinë për të parë çmimin' : 'Zgjidh shërbimin për të parë çmimin';
+    priceSummary.textContent = selection?.label || '';
+    priceSummary.hidden = !selection;
+  }
+
+  function renderDensities() {
+    const chosen = services.find(item => item.id === service.value);
+    const allowed = Array.isArray(chosen?.densities) ? chosen.densities : [];
+    const placeholder = new Option('Zgjidh dendësinë', '');
+    placeholder.disabled = true;
+    density.replaceChildren(placeholder, ...allowed.filter(id => densities.has(id)).map(id => {
+      const item = densities.get(id);
+      return new Option(`${item.label} — ${priceLabel(item.price)}`, item.id);
+    }));
+    density.value = '';
+    densityField.hidden = !allowed.length;
+    density.disabled = !allowed.length;
+    density.required = Boolean(allowed.length);
+    renderPrice();
+  }
+
+  function renderServices() {
+    const placeholder = new Option('Zgjidh modelin ose shërbimin', '');
+    placeholder.disabled = true;
+    service.replaceChildren(placeholder);
+    for (const [label, hasDensity] of [['Modele qerpikësh', true], ['Shërbime të tjera', false]]) {
+      const group = document.createElement('optgroup');
+      group.label = label;
+      services.filter(item => Array.isArray(item.densities) === hasDensity).forEach(item => {
+        const label = hasDensity || item.price == null ? item.label : `${item.label} — ${priceLabel(item.price)}`;
+        group.append(new Option(label, item.id));
+      });
+      if (group.children.length) service.append(group);
+    }
+    service.value = '';
+    renderDensities();
+  }
+
+  service.addEventListener('change', () => { clearError(); renderDensities(); });
+  density.addEventListener('change', renderPrice);
 
   function studioNow() {
     const parts = Object.fromEntries(clock.formatToParts(new Date()).map(part => [part.type, part.value]));
@@ -111,7 +178,7 @@
     const nextTime = slots.includes(oldTime) ? oldTime : '';
     if (time.value !== nextTime) time.value = nextTime;
     time.disabled = !slots.length;
-    submit.disabled = !slots.length;
+    submit.disabled = !slots.length || !services.length;
     selectedLabel.textContent = selectedDate
       ? dateFormat.format(new Date(`${selectedDate}T12:00:00Z`))
       : 'Zgjidh një datë në kalendar';
@@ -154,6 +221,11 @@
       error.textContent = 'Zgjidh një datë dhe një orë të vlefshme. Orari i zgjedhur mund të ketë kaluar.';
       return;
     }
+    const selection = serviceSelection();
+    if (!selection) {
+      error.textContent = 'Zgjidh shërbimin dhe, për qerpikët, dendësinë përkatëse.';
+      return;
+    }
     name.setCustomValidity(name.value.trim() ? '' : 'Shkruaj emrin tënd.');
     const digits = phone.value.replace(/\D/g, '');
     const validPhone = /^\+?[\d\s().-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15;
@@ -166,7 +238,7 @@
       `Telefoni: ${phone.value.trim()}`,
       `Data: ${dateFormat.format(new Date(`${selectedDate}T12:00:00Z`))}`,
       `Ora: ${time.value}`,
-      `Modeli i qerpikëve: ${service.value}`,
+      `Shërbimi: ${selection.label}`,
       'Ju lutem, më konfirmoni nëse ky takim është i disponueshëm. Faleminderit!'
     ].join('\n');
     const url = `https://wa.me/355699452589?text=${encodeURIComponent(message)}`;
@@ -185,13 +257,7 @@
     if (focusedDate) days.querySelector(`button[data-date="${focusedDate}"]:not(:disabled)`)?.focus({ preventScroll: true });
   }
 
-  if (hasSchedule) {
-    status.textContent = 'Zgjidh një datë dhe një orë nga orari i studios. Orët janë sipas Shqipërisë; disponueshmëria verifikohet nga studioja.';
-  }
-  if (validHours) status.prepend(document.createTextNode(`Orari i studios: ${hours.opensAt}–${hours.closesAt}. `));
-  if (validDuration) {
-    status.append(document.createTextNode(` Takimet zgjasin ${duration.min / 60}–${duration.max / 60} orë sipas modelit. Orët e fillimit lënë hapësirë për kohëzgjatjen maksimale; studioja konfirmon kohëzgjatjen e saktë.`));
-  }
+  renderServices();
   refresh();
   // Recheck when returning to the tab and while a form is left open.
   window.addEventListener('focus', refresh);

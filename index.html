@@ -389,12 +389,11 @@
       border: 1px solid rgba(201,169,110,0.3);
       background: var(--off-black);
     }
-    .booking-status, .booking-note, .booking-help {
+    .booking-help {
       color: var(--light-gray);
       font-size: 12px;
       line-height: 1.9;
     }
-    .booking-status { margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid rgba(201,169,110,0.2); }
     .booking a { color: var(--gold-light); text-underline-offset: 4px; }
     .booking-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
     .booking-calendar { border: 0; min-width: 0; }
@@ -445,12 +444,14 @@
     }
     .booking-field select:disabled { opacity: 0.55; }
     .booking-field input::placeholder { color: #aaa; }
+    .booking-price { padding: 18px; border: 1px solid rgba(201,169,110,0.3); background: var(--dark); }
+    .booking-price-label { color: var(--gold-light); font-size: 11px; letter-spacing: 1px; }
+    .booking-price-value { margin-top: 8px; color: var(--cream); font-size: 18px; line-height: 1.5; }
+    .booking-price-summary { margin-top: 6px; color: var(--light-gray); font-size: 12px; line-height: 1.8; }
     .booking-footer { grid-column: 1 / -1; border-top: 1px solid rgba(201,169,110,0.2); padding-top: 28px; }
     .booking-submit { width: 100%; min-height: 50px; padding: 16px; font: inherit; font-size: 12px; letter-spacing: 2px; cursor: pointer; }
     .booking-submit:disabled { opacity: 0.45; cursor: not-allowed; }
     .booking-submit:disabled:hover { background: transparent; color: var(--gold); }
-    .booking-note { margin-top: 16px; }
-    .booking-note strong { color: var(--cream); font-weight: 500; }
     .booking-error { color: #f3b9b0; font-size: 13px; line-height: 1.8; }
     .booking-error:not(:empty) { margin-bottom: 16px; }
     .booking :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
@@ -712,14 +713,13 @@
     <div class="booking-intro">
       <p class="section-label">Një çast për veten</p>
       <h2 class="section-title" id="booking-title">Kërko <em>takimin tënd</em></h2>
-      <p class="section-text">Zgjidh datën, orën dhe modelin e qerpikëve. Kërkesën e përgatitim për ta dërguar në WhatsApp.</p>
+      <p class="section-text">Zgjidh datën, orën dhe shërbimin. Për qerpikët, zgjidh modelin dhe dendësinë për të parë çmimin. Kërkesën e përgatitim për ta dërguar në WhatsApp.</p>
     </div>
 
     <div class="booking-shell">
-      <p class="booking-status" id="booking-status" role="status">Oraret e rezervimit nuk janë publikuar ende. Për të kërkuar një takim, <a href="https://wa.me/355699452589" target="_blank" rel="noopener noreferrer">na shkruaj në WhatsApp</a>.</p>
       <noscript><p class="booking-help">Aktivizo JavaScript për të përdorur formularin, ose na kontakto drejtpërdrejt në WhatsApp.</p></noscript>
-      <form class="booking-form" id="booking-form" aria-describedby="booking-status booking-note">
-        <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
+      <form class="booking-form" id="booking-form">
+        <fieldset class="booking-calendar">
           <legend>1. Zgjidh datën</legend>
           <div class="calendar-header">
             <button class="calendar-nav" id="booking-previous" type="button" aria-label="Muaji i mëparshëm" aria-controls="booking-days" disabled>‹</button>
@@ -730,7 +730,6 @@
             <span>Hën</span><span>Mar</span><span>Mër</span><span>Enj</span><span>Pre</span><span>Sht</span><span>Die</span>
           </div>
           <div class="calendar-days" id="booking-days" role="group" aria-labelledby="booking-month"></div>
-          <p class="booking-help" id="booking-calendar-help">Mund të zgjedhësh vetëm ditët me orare të publikuara. Orët që kanë kaluar nuk shfaqen.</p>
         </fieldset>
 
         <div class="booking-fields">
@@ -745,13 +744,21 @@
             </select>
           </div>
           <div class="booking-field">
-            <label for="booking-service">3. Modeli i qerpikëve</label>
-            <select id="booking-service" required>
-              <option value="" disabled selected>Zgjidh modelin</option>
-              <option value="Classic Lashes">Classic Lashes</option>
-              <option value="Volume Lashes">Volume Lashes</option>
-              <option value="Refill &amp; Care">Refill &amp; Care</option>
+            <label for="booking-service">3. Modeli ose shërbimi</label>
+            <select id="booking-service" required aria-describedby="booking-price">
+              <option value="" disabled selected>Zgjidh modelin ose shërbimin</option>
             </select>
+          </div>
+          <div class="booking-field" id="booking-density-field" hidden>
+            <label for="booking-density">Dendësia e qerpikëve</label>
+            <select id="booking-density" disabled aria-describedby="booking-price">
+              <option value="" disabled selected>Zgjidh dendësinë</option>
+            </select>
+          </div>
+          <div class="booking-price" id="booking-price" aria-live="polite" aria-atomic="true">
+            <span class="booking-price-label">Çmimi</span>
+            <p class="booking-price-value" id="booking-price-value">Zgjidh shërbimin për të parë çmimin</p>
+            <p class="booking-price-summary" id="booking-price-summary" hidden></p>
           </div>
           <div class="booking-field">
             <label for="booking-name">4. Emri</label>
@@ -766,7 +773,6 @@
         <div class="booking-footer">
           <p class="booking-error" id="booking-error" role="alert"></p>
           <button class="btn-gold booking-submit" id="booking-submit" type="submit" disabled>Rezervo në WhatsApp</button>
-          <p class="booking-note" id="booking-note">WhatsApp hapet me mesazhin e plotësuar. Duhet të shtypësh vetë <strong>“Dërgo”</strong> në WhatsApp që kërkesa të mbërrijë. <strong>Takimi konfirmohet vetëm pasi studioja të të përgjigjet.</strong></p>
         </div>
       </form>
     </div>
