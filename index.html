@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lash Room — Durrës</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --dark: #1a1a1a;
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --gray: #888888;
+      --light-gray: #cccccc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    }
+
+    .hero-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      margin-bottom: 40px;
+      animation: lineGrow 1.2s ease forwards;
+    }
+
+    @keyframes lineGrow {
+      from { height: 0; opacity: 0; }
+      to { height: 80px; opacity: 1; }
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 12vw, 130px);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--white);
+      letter-spacing: -2px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 28px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 60px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 14px 44px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      background: transparent;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-text {
+      font-size: 13px;
+      line-height: 2;
+      color: var(--gray);
+      max-width: 520px;
+      letter-spacing: 0.5px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 30px 0;
+      opacity: 0.5;
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      background: var(--off-black);
+    }
+
+    .about-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+      display: block;
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,169,110,0.2);
+      pointer-events: none;
+    }
+
+    .about-image-frame {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: calc(100% - 30px);
+      height: calc(100% - 30px);
+      border: 1px solid rgba(201,169,110,0.15);
+      pointer-events: none;
+    }
+
+    /* ─── VIDEO GALLERY ─── */
+    .gallery {
+      background: var(--black);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+      aspect-ratio: 9/16;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .video-card:hover video { transform: scale(1.03); }
+
+    .video-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,169,110,0.15);
+      pointer-events: none;
+      transition: border-color 0.3s;
+    }
+
+    .video-card:hover::after {
+      border-color: rgba(201,169,110,0.5);
+    }
+
+    .video-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .video-card:hover .video-overlay { opacity: 1; }
+
+    .play-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px; height: 50px;
+      border: 1px solid rgba(201,169,110,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      cursor: pointer;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .video-card:hover .play-icon { opacity: 1; }
+
+    /* ─── SERVICES ─── */
+    .services {
+      background: var(--off-black);
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .service-item {
+      padding: 50px 30px;
+      background: var(--dark);
+      transition: background 0.3s;
+    }
+
+    .service-item:hover { background: #1e1e1e; }
+
+    .service-icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .service-desc {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.8;
+      letter-spacing: 0.3px;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info { }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 36px;
+    }
+
+    .contact-detail-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-detail-value {
+      font-size: 14px;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+    }
+
+    .contact-detail-value a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-detail-value a:hover { color: var(--gold); }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 1px solid rgba(201,169,110,0.3);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(80%) contrast(1.1) brightness(0.8);
+      transition: filter 0.4s;
+    }
+
+    .map-container:hover iframe {
+      filter: grayscale(20%) contrast(1.05) brightness(0.9);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--off-black);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(201,169,110,0.1);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 2px;
+    }
+
+    /* ─── EYELASH LOGO SVG ─── */
+    .lash-logo-svg { width: 38px; height: 38px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      .about, .contact { grid-template-columns: 1fr; gap: 40px; }
+      .about-image img { height: 400px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .hero-title { font-size: clamp(52px, 14vw, 90px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <svg class="lash-logo-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Eye shape -->
+        <path d="M8 30 Q30 10 52 30 Q30 50 8 30Z" stroke="#c9a96e" stroke-width="1.2" fill="none"/>
+        <!-- Pupil -->
+        <circle cx="30" cy="30" r="7" stroke="#c9a96e" stroke-width="1.2" fill="none"/>
+        <circle cx="30" cy="30" r="3" fill="#c9a96e"/>
+        <!-- Lashes top -->
+        <line x1="18" y1="20" x2="14" y2="10" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="25" y1="16" x2="23" y2="5" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="15" x2="31" y2="4" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="39" y1="16" x2="39" y2="5" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="45" y1="20" x2="47" y2="10" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand">Lash Room</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">Studio</a></li>
+      <li><a href="#gallery">Punët</a></li>
+      <li><a href="#services">Shërbime</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Durrës, Shqipëri</p>
+    <h1 class="hero-title">Lash<br/><em>Room</em></h1>
+    <p class="hero-subtitle">Qerpikë &nbsp;·&nbsp; Profesionalizëm &nbsp;·&nbsp; Elegancë</p>
+    <div class="hero-cta">
+      <a href="https://www.instagram.com/lashroom.dr/" target="_blank" class="btn-gold">Rezervo tani</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-image">
+      <img src="photo/studio.jpeg" alt="Lash Room Studio"/>
+      <div class="about-image-frame"></div>
+    </div>
+    <div class="about-content">
+      <p class="section-label">Rreth nesh</p>
+      <h2 class="section-title">Një <em>studio</em> e krijuar për ty</h2>
+      <div class="divider"></div>
+      <p class="section-text">
+        Në Lash Room, çdo detaj ka rëndësi. Ofrojmë shërbime profesionale të qerpikëve në një ambient të qetë dhe elegant — sepse besojmë se kujdesi për veten fillon me duart e duhura.
+      </p>
+      <p class="section-text" style="margin-top: 20px;">
+        Secila klientë largohet me sytë e saj më të bukur.
+      </p>
+    </div>
+  </section>
+
+  <!-- VIDEO GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header">
+      <p class="section-label">Punimet tona</p>
+      <h2 class="section-title">Rezultate <em>reale</em></h2>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="video-card">
+        <video src="video/video1.mp4" loop muted autoplay playsinline webkit-playsinline preload="auto"></video>
+        <div class="play-icon">▶</div>
+        <div class="video-overlay"></div>
+      </div>
+
+      <div class="video-card">
+        <video src="video/video2.mp4" loop muted autoplay playsinline webkit-playsinline preload="auto"></video>
+        <div class="play-icon">▶</div>
+        <div class="video-overlay"></div>
+      </div>
+
+      <div class="video-card">
+        <video src="video/video3.mp4" loop muted autoplay playsinline webkit-playsinline preload="auto"></video>
+        <div class="play-icon">▶</div>
+        <div class="video-overlay"></div>
+      </div>
+
+      <div class="video-card">
+        <video src="video/video4.mp4" loop muted autoplay playsinline webkit-playsinline preload="auto"></video>
+        <div class="play-icon">▶</div>
+        <div class="video-overlay"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label">Çfarë ofrojmë</p>
+    <h2 class="section-title">Shërbime <em>ekskluzive</em></h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">✦</div>
+        <h3 class="service-name">Classic Lashes</h3>
+        <p class="service-desc">Një qerpik tek për çdo qerpik natyral. Rezultat i natyrshëm dhe elegant.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">✦</div>
+        <h3 class="service-name">Volume Lashes</h3>
+        <p class="service-desc">Tufa të lehta për volum dramatik — i përshtatshëm për çdo rast.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">✦</div>
+        <h3 class="service-name">Refill & Care</h3>
+        <p class="service-desc">Mbushje dhe kujdes periodik për të ruajtur freskinë e punës.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-info">
+      <p class="section-label">Na kontakto</p>
+      <h2 class="section-title">Rezervo <em>takim</em></h2>
+      <div class="divider"></div>
+
+      <div class="contact-detail">
+        <span class="contact-detail-label">Telefon</span>
+        <span class="contact-detail-value">
+          <a href="tel:0699452589">069 945 2589</a>
+        </span>
+      </div>
+
+      <div class="contact-detail">
+        <span class="contact-detail-label">Instagram</span>
+        <span class="contact-detail-value">
+          <a href="https://www.instagram.com/lashroom.dr/" target="_blank">@lashroom.dr</a>
+        </span>
+      </div>
+
+      <div class="contact-detail">
+        <span class="contact-detail-label">Rezervime</span>
+        <span class="contact-detail-value">Shkruani në Instagram për çdo rezervim</span>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.instagram.com/lashroom.dr/" target="_blank" class="social-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="tel:0699452589" class="social-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.13 1 .37 1.97.71 2.91a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.17-1.17a2 2 0 012.11-.45c.94.34 1.91.58 2.91.71A2 2 0 0122 16.92z"/>
+          </svg>
+          Telefono
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label" style="margin-bottom: 20px;">Na gjeni këtu</p>
+      <div class="map-container">
+        <iframe
+          src="https://maps.google.com/maps?q=41.3176,19.4564&z=16&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lash Room Location">
+        </iframe>
+      </div>
+      <p style="margin-top: 14px; font-size: 11px; color: var(--gray); letter-spacing: 1px;">
+        <a href="https://maps.app.goo.gl/ANkMujL1vk8fSoGs7" target="_blank" style="color: var(--gold); text-decoration: none;">→ Hap në Google Maps</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Lash Room</span>
+    <span class="footer-copy">© 2025 Lash Room Durrës &nbsp;·&nbsp; Të gjitha të drejtat e rezervuara</span>
+  </footer>
+
+  <script>
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    document.querySelectorAll('.video-card').forEach(card => {
+      const video = card.querySelector('video');
+      const playBtn = card.querySelector('.play-icon');
+
+      // Try autoplay immediately
+      const tryPlay = () => {
+        video.muted = true;
+        const p = video.play();
+        if (p !== undefined) p.catch(() => {});
+      };
+
+      if (isMobile) {
+        // On mobile: play when visible in viewport
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              tryPlay();
+              // Show play icon as tap-to-play on mobile
+              playBtn.style.opacity = '1';
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.5 });
+        videoObserver.observe(card);
+
+        // Tap to play/pause on mobile
+        card.addEventListener('click', () => {
+          if (video.paused) { tryPlay(); playBtn.style.opacity = '0'; }
+          else { video.pause(); playBtn.style.opacity = '1'; }
+        });
+      } else {
+        // Desktop: hover to play
+        card.addEventListener('mouseenter', () => tryPlay());
+        card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+        playBtn.addEventListener('click', () => {
+          if (video.paused) tryPlay(); else video.pause();
+        });
+      }
+    });
+
+    // Fade-in observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-item, .contact-detail').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
