@@ -150,6 +150,7 @@
     }
 
     .hero-cta {
+      position: relative;
       margin-top: 60px;
       opacity: 0;
       animation: fadeUp 1s ease 0.9s forwards;
@@ -377,6 +378,87 @@
       letter-spacing: 0.3px;
     }
 
+    /* ─── BOOKING ─── */
+    .booking { background: var(--black); scroll-margin-top: 80px; }
+    .booking-intro { max-width: 640px; margin: 0 auto 40px; text-align: center; }
+    .booking-intro .section-text { max-width: none; color: var(--light-gray); }
+    .booking-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px;
+      border: 1px solid rgba(201,169,110,0.3);
+      background: var(--off-black);
+    }
+    .booking-status, .booking-note, .booking-help {
+      color: var(--light-gray);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+    .booking-status { margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid rgba(201,169,110,0.2); }
+    .booking a { color: var(--gold-light); text-underline-offset: 4px; }
+    .booking-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .booking-calendar { border: 0; min-width: 0; }
+    .booking-calendar legend, .booking-field label, .booking-date-label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .calendar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 16px; }
+    .calendar-month { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; text-transform: capitalize; }
+    .calendar-nav, .calendar-day {
+      min-height: 44px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--cream);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .calendar-nav { flex: 0 0 44px; border-color: rgba(201,169,110,0.25); font-size: 20px; }
+    .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .calendar-weekdays { margin-bottom: 8px; text-align: center; color: var(--light-gray); font-size: 10px; }
+    .calendar-day:not(:disabled) { border-color: rgba(201,169,110,0.25); }
+    .calendar-day:not(:disabled):hover, .calendar-nav:not(:disabled):hover { border-color: var(--gold); color: var(--gold-light); }
+    .calendar-day[aria-current="date"] { text-decoration: underline; text-underline-offset: 5px; }
+    .calendar-day[aria-pressed="true"] { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .calendar-day[aria-pressed="true"]:hover { color: var(--black); }
+    .calendar-day:disabled, .calendar-nav:disabled { opacity: 0.3; cursor: default; }
+    .booking-help { margin-top: 20px; }
+    .booking-fields { display: grid; gap: 20px; align-content: start; min-width: 0; }
+    .booking-selected-date { color: var(--cream); font-size: 14px; line-height: 1.6; }
+    .booking-field input, .booking-field select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 12px;
+      background: var(--dark);
+      border: 1px solid rgba(201,169,110,0.35);
+      border-radius: 0;
+      color: var(--cream);
+      color-scheme: dark;
+      font: inherit;
+      font-size: 16px;
+    }
+    .booking-field select:disabled { opacity: 0.55; }
+    .booking-field input::placeholder { color: #aaa; }
+    .booking-footer { grid-column: 1 / -1; border-top: 1px solid rgba(201,169,110,0.2); padding-top: 28px; }
+    .booking-submit { width: 100%; min-height: 50px; padding: 16px; font: inherit; font-size: 12px; letter-spacing: 2px; cursor: pointer; }
+    .booking-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+    .booking-submit:disabled:hover { background: transparent; color: var(--gold); }
+    .booking-note { margin-top: 16px; }
+    .booking-note strong { color: var(--cream); font-weight: 500; }
+    .booking-error { color: #f3b9b0; font-size: 13px; line-height: 1.8; }
+    .booking-error:not(:empty) { margin-bottom: 16px; }
+    .booking :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    @media (max-width: 980px) {
+      .booking-form { grid-template-columns: 1fr; gap: 28px; }
+      .booking-shell { max-width: 600px; }
+    }
+
     /* ─── CONTACT ─── */
     .contact {
       background: var(--black);
@@ -499,6 +581,12 @@
       .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       footer { flex-direction: column; gap: 16px; text-align: center; }
       .hero-title { font-size: clamp(52px, 14vw, 90px); }
+      .booking-shell { padding: 24px 16px; }
+      .booking-submit { letter-spacing: 1px; }
+      .calendar-month { font-size: 25px; }
+    }
+    @media (max-width: 380px) {
+      .booking { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -526,6 +614,7 @@
       <li><a href="#about">Studio</a></li>
       <li><a href="#gallery">Punët</a></li>
       <li><a href="#services">Shërbime</a></li>
+      <li><a href="#booking">Rezervo</a></li>
       <li><a href="#contact">Kontakt</a></li>
     </ul>
   </nav>
@@ -537,7 +626,7 @@
     <h1 class="hero-title">Lash<br/><em>Room</em></h1>
     <p class="hero-subtitle">Qerpikë &nbsp;·&nbsp; Profesionalizëm &nbsp;·&nbsp; Elegancë</p>
     <div class="hero-cta">
-      <a href="https://www.instagram.com/lashroom.dr/" target="_blank" class="btn-gold">Rezervo tani</a>
+      <a href="#booking" class="btn-gold">Rezervo tani</a>
     </div>
   </section>
 
@@ -618,6 +707,71 @@
     </div>
   </section>
 
+  <!-- BOOKING -->
+  <section class="booking" id="booking" aria-labelledby="booking-title">
+    <div class="booking-intro">
+      <p class="section-label">Një çast për veten</p>
+      <h2 class="section-title" id="booking-title">Kërko <em>takimin tënd</em></h2>
+      <p class="section-text">Zgjidh datën, orën dhe modelin e qerpikëve. Kërkesën e përgatitim për ta dërguar në WhatsApp.</p>
+    </div>
+
+    <div class="booking-shell">
+      <p class="booking-status" id="booking-status" role="status">Oraret e rezervimit nuk janë publikuar ende. Për të kërkuar një takim, <a href="https://wa.me/355699452589" target="_blank" rel="noopener noreferrer">na shkruaj në WhatsApp</a>.</p>
+      <noscript><p class="booking-help">Aktivizo JavaScript për të përdorur formularin, ose na kontakto drejtpërdrejt në WhatsApp.</p></noscript>
+      <form class="booking-form" id="booking-form" aria-describedby="booking-status booking-note">
+        <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
+          <legend>1. Zgjidh datën</legend>
+          <div class="calendar-header">
+            <button class="calendar-nav" id="booking-previous" type="button" aria-label="Muaji i mëparshëm" aria-controls="booking-days" disabled>‹</button>
+            <h3 class="calendar-month" id="booking-month" aria-live="polite"></h3>
+            <button class="calendar-nav" id="booking-next" type="button" aria-label="Muaji i ardhshëm" aria-controls="booking-days" disabled>›</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Hën</span><span>Mar</span><span>Mër</span><span>Enj</span><span>Pre</span><span>Sht</span><span>Die</span>
+          </div>
+          <div class="calendar-days" id="booking-days" role="group" aria-labelledby="booking-month"></div>
+          <p class="booking-help" id="booking-calendar-help">Mund të zgjedhësh vetëm ditët me orare të publikuara. Orët që kanë kaluar nuk shfaqen.</p>
+        </fieldset>
+
+        <div class="booking-fields">
+          <div>
+            <span class="booking-date-label">Data e zgjedhur</span>
+            <p class="booking-selected-date" id="booking-selected-date" aria-live="polite">Zgjidh një datë në kalendar</p>
+          </div>
+          <div class="booking-field">
+            <label for="booking-time">2. Ora</label>
+            <select id="booking-time" required disabled>
+              <option value="">Zgjidh datën fillimisht</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label for="booking-service">3. Modeli i qerpikëve</label>
+            <select id="booking-service" required>
+              <option value="" disabled selected>Zgjidh modelin</option>
+              <option value="Classic Lashes">Classic Lashes</option>
+              <option value="Volume Lashes">Volume Lashes</option>
+              <option value="Refill &amp; Care">Refill &amp; Care</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label for="booking-name">4. Emri</label>
+            <input id="booking-name" type="text" autocomplete="name" maxlength="100" required placeholder="Emri yt" />
+          </div>
+          <div class="booking-field">
+            <label for="booking-phone">5. Numri i telefonit</label>
+            <input id="booking-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required placeholder="Numri yt i telefonit" />
+          </div>
+        </div>
+
+        <div class="booking-footer">
+          <p class="booking-error" id="booking-error" role="alert"></p>
+          <button class="btn-gold booking-submit" id="booking-submit" type="submit" disabled>Rezervo në WhatsApp</button>
+          <p class="booking-note" id="booking-note">WhatsApp hapet me mesazhin e plotësuar. Duhet të shtypësh vetë <strong>“Dërgo”</strong> në WhatsApp që kërkesa të mbërrijë. <strong>Takimi konfirmohet vetëm pasi studioja të të përgjigjet.</strong></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="contact-info">
@@ -641,7 +795,7 @@
 
       <div class="contact-detail">
         <span class="contact-detail-label">Rezervime</span>
-        <span class="contact-detail-value">Shkruani në Instagram për çdo rezervim</span>
+        <span class="contact-detail-value"><a href="#booking">Plotëso formularin për të kërkuar një takim në WhatsApp</a></span>
       </div>
 
       <div class="social-links">
@@ -685,6 +839,8 @@
     <span class="footer-copy">© 2025 Lash Room Durrës &nbsp;·&nbsp; Të gjitha të drejtat e rezervuara</span>
   </footer>
 
+  <script src="booking-config.js" defer></script>
+  <script src="booking.js" defer></script>
   <script>
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
